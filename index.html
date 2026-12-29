@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link id="favicon" rel="icon" href="img/favicon-dark.png">
+  <title>Charlotte Yde</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="stylesheet.css" />
+    <link rel="stylesheet" href="case-styles.css" />
+    <link rel="stylesheet" href="oenske.css">
+    <link rel="stylesheet" href="horisont.css">
+    <link rel="stylesheet" href="glyptotur.css">
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav-bar">
+    <div class="logo">CHARLOTTE<span class="brandmark">YDE</span></div>
+    <div class="location-time">
+      Copenhagen, Denmark, <span id="clock"></span>
+    </div>
+    <div id="darkToggle" class="dark-toggle">
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-logo" id="heroLogo">
+      <span class="hero-name" aria-label="Charlotte"><span class="hero-letter" style="--i:0" aria-hidden="true">C</span><span class="hero-letter" style="--i:1" aria-hidden="true">H</span><span class="hero-letter" style="--i:2" aria-hidden="true">A</span><span class="hero-letter" style="--i:3" aria-hidden="true">R</span><span class="hero-letter" style="--i:4" aria-hidden="true">L</span><span class="hero-letter" style="--i:5" aria-hidden="true">O</span><span class="hero-letter" style="--i:6" aria-hidden="true">T</span><span class="hero-letter" style="--i:7" aria-hidden="true">T</span><span class="hero-letter" style="--i:8" aria-hidden="true">E</span></span>
+      <span class="brandmark-hero" aria-label="Yde"><span class="hero-letter" style="--i:9" aria-hidden="true">Y</span><span class="hero-letter" style="--i:10" aria-hidden="true">D</span><span class="hero-letter" style="--i:11" aria-hidden="true">E</span></span>
+    </div>
+    <p>Digital Product Designer & Concept Developer.
+      <br class="hero-mobile-break">
+      I turn user insight into digital products that create value.
+    </p>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="sections" id="projects">
+    <div class="work-header">
+      <h1>PROJECTS</h1>
+      <h2 class="view-more view-more--desktop"><a href="cases.html">View more cases</a></h2>
+    </div>
+
+    <div class="projects">
+
+      <div class="project-card" data-modal="modal-oenske">
+
+        <svg class="oenske-cover" viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <path id="oenske-cloud" d="M17 36C8 36 2 30.5 2 23.5S8 11.5 15.5 12C18 5 24.5 1 31.5 2c7 1 12 6 13 12.5C54 13.5 62 17.5 62 25.5S55 36 47 36Z"/>
+            <clippath id="oenske-clip"><rect width="600" height="600" rx="140"/></clippath>
+          </defs>
+          <g clip-path="url(#oenske-clip)">
+            <rect width="600" height="600" fill="#4497FF"/>
+            <g class="small small-1"><use href="#oenske-cloud" fill="#D9EAFF" transform="translate(0 80) scale(2)"/></g>
+            <g class="small small-2"><use href="#oenske-cloud" fill="#D9EAFF" transform="translate(0 430) scale(2.6)"/></g>
+            <g class="big"><use href="#oenske-cloud" fill="#EAF4FF" transform="translate(108 180) scale(6)"/></g>
+          </g>
+        </svg>
+        <h3>Ønskeskyen</h3>
+        <p>365 Days of Engagement</p>
+        <p class="card-meta">Student project · 2026</p>
+      </div>
+
+      <div class="project-card" data-modal="modal-horisont">
+        <div class="drops" aria-hidden="true">
+          <i style="--s:190px;--x:62%;--y:-8%;--d:0s"></i>
+          <i style="--s:110px;--x:8%;--y:10%;--d:.15s"></i>
+          <i style="--s:60px;--x:44%;--y:28%;--d:.3s"></i>
+          <i style="--s:210px;--x:-14%;--y:62%;--d:.1s"></i>
+          <i style="--s:130px;--x:66%;--y:58%;--d:.25s"></i>
+        </div>
+        <div class="glass">
+          <h3>Forte Advice</h3>
+          <p>Visualising future retirement</p>
+          <p class="card-meta">Student project · 2025</p>
+        </div>
+      </div>
+
+      <div class="project-card" data-modal="modal-glyptotek">
+        <div class="statue" aria-hidden="true">
+          <div class="marble"></div>
+          <div class="colour"><div></div></div>
+        </div>
+        <h3>Glyptoteket</h3>
+        <p>A museum without its walls</p>
+        <p class="card-meta">Student project · 2026</p>
+      </div>
+    </div>
+  </section>
+  <h2 class="view-more view-more--mobile"><a href="cases.html">View more cases</a></h2>
+
+  <!--ØNSKESKYEN PROJEKT-->
+  <div class="project-modal" id="modal-oenske">
+    <div class="project-modal__backdrop"></div>
+    <button class="project-modal__close" aria-label="Close">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+    <div class="project-modal__sheet">
+      <div class="drag-pill" role="button" aria-label="Drag to dismiss" tabindex="0"></div>
+      <div class="os">
+
+        <header class="os-hero">
+          <svg class="os-cloud os-cloud--big" viewBox="0 0 64 38" aria-hidden="true"><path d="M17 36C8 36 2 30.5 2 23.5S8 11.5 15.5 12C18 5 24.5 1 31.5 2c7 1 12 6 13 12.5C54 13.5 62 17.5 62 25.5S55 36 47 36Z"/></svg>
+          <svg class="os-cloud os-cloud--left" viewBox="0 0 64 38" aria-hidden="true"><path d="M17 36C8 36 2 30.5 2 23.5S8 11.5 15.5 12C18 5 24.5 1 31.5 2c7 1 12 6 13 12.5C54 13.5 62 17.5 62 25.5S55 36 47 36Z"/></svg>
+          <svg class="os-cloud os-cloud--right" viewBox="0 0 64 38" aria-hidden="true"><path d="M17 36C8 36 2 30.5 2 23.5S8 11.5 15.5 12C18 5 24.5 1 31.5 2c7 1 12 6 13 12.5C54 13.5 62 17.5 62 25.5S55 36 47 36Z"/></svg>
+          <svg class="os-cloud os-cloud--low" viewBox="0 0 64 38" aria-hidden="true"><path d="M17 36C8 36 2 30.5 2 23.5S8 11.5 15.5 12C18 5 24.5 1 31.5 2c7 1 12 6 13 12.5C54 13.5 62 17.5 62 25.5S55 36 47 36Z"/></svg>
+          <div class="os-hero-text">
+            <p>Digital Concept Development · Ønskeskyen</p>
+            <h2>Vision Boards</h2>
+            <ul>
+              <li>Product Design</li><li>Digital Concept</li><li>Student Project</li><li>2026</li>
+            </ul>
+          </div>
+        </header>
+
+        <nav class="os-nav" aria-label="Case sections">
+          <a href="#os-problem" aria-current="true"><span>01</span> Problem</a>
+          <a href="#os-insights"><span>02</span> <em>Discovery &amp;</em> Insights</a>
+          <a href="#os-concept"><span>03</span> Concept</a>
+          <a href="#os-solution"><span>04</span> Solution</a>
+        </nav>
+
+        <section class="os-section" id="os-problem">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Problem</p>
+              <h3>How can Ønskeskyen stay relevant all year?</h3>
+            </div>
+            <p class="os-lead">User activity peaks around Christmas and birthdays. Outside these occasions, engagement tends to decline.</p>
+          </div>
+          <figure class="os-chart">
+            <figcaption><strong>One year on Ønskeskyen</strong><span>Illustration, not real data</span></figcaption>
+            <div class="os-plot" role="img" aria-label="Activity is low most of the year, with peaks at your birthday and at Christmas">
+              <div class="os-draw">
+              <svg viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+                <path class="os-area" d="M0 210 C70 212 140 216 240 212 C330 208 360 74 440 70 C520 74 545 212 640 220 C760 230 890 224 980 206 C1070 186 1090 12 1150 8 C1170 8 1185 30 1200 56 L1200 260 L0 260 Z"/>
+                <path class="os-line" d="M0 210 C70 212 140 216 240 212 C330 208 360 74 440 70 C520 74 545 212 640 220 C760 230 890 224 980 206 C1070 186 1090 12 1150 8 C1170 8 1185 30 1200 56" vector-effect="non-scaling-stroke"/>
+              </svg>
+              </div>
+              <i class="os-dot os-dot--birthday"></i>
+              <i class="os-dot os-dot--christmas"></i>
+              <span class="os-tag os-tag--birthday">Your birthday</span>
+              <span class="os-tag os-tag--christmas">Christmas</span>
+              <span class="os-tag os-tag--quiet">Quiet months</span>
+            </div>
+            <div class="os-months" aria-hidden="true"><span>J<i>an</i></span><span>F<i>eb</i></span><span>M<i>ar</i></span><span>A<i>pr</i></span><span>M<i>ay</i></span><span>J<i>un</i></span><span>J<i>ul</i></span><span>A<i>ug</i></span><span>S<i>ep</i></span><span>O<i>ct</i></span><span>N<i>ov</i></span><span>D<i>ec</i></span></div>
+          </figure>
+        </section>
+
+        <section class="os-section" id="os-insights">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Discovery &amp; Insights</p>
+              <h3>Exploring user behaviour</h3>
+            </div>
+            <p class="os-lead">We wanted to know what brings people to Ønskeskyen, and what would bring them back.</p>
+          </div>
+          <div class="os-numbers">
+            <p><strong data-count="41">41</strong> survey respondents</p>
+            <p><strong data-count="5">5</strong> user interviews</p>
+          </div>
+          <div class="os-cards">
+            <div class="os-card">
+              <svg class="os-icon" viewBox="0 0 64 38" aria-hidden="true"><path d="M17 36C8 36 2 30.5 2 23.5S8 11.5 15.5 12C18 5 24.5 1 31.5 2c7 1 12 6 13 12.5C54 13.5 62 17.5 62 25.5S55 36 47 36Z"/></svg>
+              <h4>Lack of personalisation</h4>
+              <p>Inspiration does not feel relevant to the user.</p>
+            </div>
+            <div class="os-card">
+              <svg class="os-icon" viewBox="0 0 64 38" aria-hidden="true"><path d="M17 36C8 36 2 30.5 2 23.5S8 11.5 15.5 12C18 5 24.5 1 31.5 2c7 1 12 6 13 12.5C54 13.5 62 17.5 62 25.5S55 36 47 36Z"/></svg>
+              <h4>Repetitive inspiration</h4>
+              <p>The same content shows up again and again.</p>
+            </div>
+            <div class="os-card">
+              <svg class="os-icon" viewBox="0 0 64 38" aria-hidden="true"><path d="M17 36C8 36 2 30.5 2 23.5S8 11.5 15.5 12C18 5 24.5 1 31.5 2c7 1 12 6 13 12.5C54 13.5 62 17.5 62 25.5S55 36 47 36Z"/></svg>
+              <h4>External inspiration</h4>
+              <p>Users turn to other platforms for inspiration.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="os-section" id="os-concept">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Concept</p>
+              <h3>Making inspiration interactive</h3>
+            </div>
+            <p class="os-lead">Interactive vision boards, inspired by Pinterest, where users collect, organise and explore what they dream about.</p>
+          </div>
+          <img class="os-sketch" src="img/oenske-skitser.png" width="3645" height="2560" alt="Concept sketches for an interactive vision board in Ønskeskyen" loading="lazy">
+          <div class="os-parts">
+            <div>
+              <h4>Personal vision boards</h4>
+              <p>Save, organise and visualise the things you love, want or dream about.</p>
+            </div>
+            <div>
+              <h4>Curated inspiration feed</h4>
+              <p>Popular community boards bring new ideas into the feed.</p>
+            </div>
+            <div>
+              <h4>Commercial discovery</h4>
+              <p>Relevant products connect inspiration with partners.</p>
+            </div>
+          </div>
+        </section>
+
+        <div id="os-solution">
+          <section class="os-section os-section--tight">
+            <div class="os-head">
+            <div>
+              <p class="os-label">Solution</p>
+              <h3>Reimagining inspiration</h3>
+            </div>
+            <p class="os-lead">Ønskeskyen becomes more than a place to collect wishes.</p>
+          </div>
+          </section>
+          <div class="os-band">
+            <div class="os-tabs">
+              <button type="button" aria-pressed="true">Profile</button>
+              <button type="button" aria-pressed="false">Inspiration feed</button>
+              <button type="button" aria-pressed="false">Vision board</button>
+            </div>
+            <div class="os-panel">
+              <p>Your own boards live on your profile.</p>
+              <div class="os-phones">
+                <img src="img/oenske-1.webp" alt="Profile default layout" width="918" height="1879" loading="lazy">
+                <img src="img/oenske-2.webp" alt="Profile vision board page" width="918" height="1879" loading="lazy">
+              </div>
+            </div>
+            <div class="os-panel" hidden>
+              <p>Popular boards appear in the existing inspiration feed.</p>
+              <div class="os-phones">
+                <img src="img/oenske-3.webp" alt="Inspiration feed with popular boards" width="918" height="1879" loading="lazy">
+                <img src="img/oenske-4.webp" alt="A community board" width="918" height="1879" loading="lazy">
+              </div>
+            </div>
+            <div class="os-panel" hidden>
+              <p>Add products you love straight to a vision board and customize.</p>
+              <div class="os-phones">
+                <img src="img/oenske-5.webp" alt="Choosing a product" width="918" height="1879" loading="lazy">
+                <img src="img/oenske-6.webp" alt="The product saved to a board" width="918" height="1879" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <section class="os-section">
+            <h3>The aim: a reason to come back all year</h3>
+            <figure class="os-chart">
+              <figcaption><span>Illustration of the goal, not measured results</span></figcaption>
+              <div class="os-plot os-plot--steady" role="img" aria-label="The goal: steadier activity across the whole year">
+                <div class="os-draw">
+                <svg viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+                <path class="os-area" d="M0 170 C80 162 130 112 220 116 C300 120 330 148 420 132 C480 120 520 76 600 82 C690 90 720 128 820 114 C900 102 950 110 1040 94 C1110 82 1150 42 1200 46  L1200 260 L0 260 Z"/>
+                <path class="os-line" d="M0 170 C80 162 130 112 220 116 C300 120 330 148 420 132 C480 120 520 76 600 82 C690 90 720 128 820 114 C900 102 950 110 1040 94 C1110 82 1150 42 1200 46 " vector-effect="non-scaling-stroke"/>
+              </svg>
+                </div>
+              </div>
+              <div class="os-months" aria-hidden="true"><span>J<i>an</i></span><span>F<i>eb</i></span><span>M<i>ar</i></span><span>A<i>pr</i></span><span>M<i>ay</i></span><span>J<i>un</i></span><span>J<i>ul</i></span><span>A<i>ug</i></span><span>S<i>ep</i></span><span>O<i>ct</i></span><span>N<i>ov</i></span><span>D<i>ec</i></span></div>
+            </figure>
+          </section>
+        </div>
+
+        <footer class="os-contact">
+          <p>Curious to hear more?</p>
+          <a href="mailto:charlotteyde@outlook.dk?subject=%C3%98nskeskyen%20case">charlotteyde@outlook.dk</a>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+   <!--HORISONT PROJEKT-->
+  <div class="project-modal" id="modal-horisont">
+    <div class="project-modal__backdrop"></div>
+    <button class="project-modal__close" aria-label="Close">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+    <div class="project-modal__sheet">
+      <div class="drag-pill" role="button" aria-label="Drag to dismiss" tabindex="0"></div>
+      <div class="os">
+
+        <header class="os-hero">
+          <i class="hz-sun hz-hero hz-hero--big" aria-hidden="true"></i>
+          <i class="hz-sun hz-hero hz-hero--left" aria-hidden="true"></i>
+          <i class="hz-sun hz-hero hz-hero--right" aria-hidden="true"></i>
+          <i class="hz-sun hz-hero hz-hero--low" aria-hidden="true"></i>
+          <div class="os-hero-text">
+            <p>Digital Concept Development · Forte Advice</p>
+            <h2>Horisont</h2>
+            <ul>
+              <li>UI Design</li><li>UX Research</li><li>Student Project</li><li>2025</li>
+            </ul>
+          </div>
+        </header>
+
+        <nav class="os-nav" aria-label="Case sections">
+          <a href="#hz-problem" aria-current="true"><span>01</span> Problem</a>
+          <a href="#hz-insights"><span>02</span> <em>Discovery &amp;</em> Insights</a>
+          <a href="#hz-concept"><span>03</span> Concept</a>
+          <a href="#hz-solution"><span>04</span> Solution</a>
+        </nav>
+
+        <section class="os-section" id="hz-problem">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Problem</p>
+              <h3>Lack of interest in the future</h3>
+            </div>
+            <p class="os-lead">Engagement and trust in pensions remain critically low. Most people lack insight into their savings and the long-term consequences of doing nothing.</p>
+          </div>
+          <div class="hz-figure hz-anim">
+            <div class="hz-figure-sky" aria-hidden="true"><i class="hz-sun"></i></div>
+            <strong class="hz-figure-title">The Danish pension industry manages</strong>
+            <p class="hz-number"><span data-count="4.5">4.5</span></p>
+            <p class="hz-caption">trillion DKK, but few people engage with it</p>
+          </div>
+        </section>
+
+        <section class="os-section" id="hz-insights">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Discovery &amp; Insights</p>
+              <h3>Big dreams, little to no action</h3>
+            </div>
+            <p class="os-lead">We spoke to Danes aged 30–39, with a focus on skilled workers. They picture retirement life vividly, but planning for the future is very abstract.</p>
+          </div>
+          <div class="hz-life hz-anim">
+            <ul class="hz-dreams">
+              <li>Rural tranquility</li><li>Global travel</li><li>Financial freedom</li>
+            </ul>
+            <div class="hz-line" aria-hidden="true"><span></span><i class="hz-today"></i><i class="hz-sun"></i></div>
+            <div class="hz-ends"><strong>Today</strong><strong>Retirement</strong></div>
+          </div>
+          <div class="os-cards">
+            <div class="os-card hz-card">
+              <i class="hz-sun hz-sun--small" aria-hidden="true"></i>
+              <h4>Vivid dreams</h4>
+              <p>Freedom and security matter, from rural calm to world travel.</p>
+            </div>
+            <div class="os-card hz-card">
+              <i class="hz-sun hz-sun--small" aria-hidden="true"></i>
+              <h4>Abstract planning</h4>
+              <p>Pension feels overwhelming and is sidelined by daily priorities.</p>
+            </div>
+            <div class="os-card hz-card">
+              <i class="hz-sun hz-sun--small" aria-hidden="true"></i>
+              <h4>Lasting uncertainty</h4>
+              <p>People doubt whether their path leads to the retirement they imagine.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="os-section" id="hz-concept">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Concept</p>
+              <h3>A look into the future</h3>
+            </div>
+            <p class="os-lead">A visual, gamified experience that makes the effect of today's choices tangible, in a safe space with accessible language.</p>
+          </div>
+          <div class="hz-steps hz-anim">
+            <div class="hz-step">
+              <div class="hz-sky" aria-hidden="true" style="--y: 170px"><i class="hz-sun"></i><span class="hz-ground"></span></div>
+              <div class="hz-step-text">
+                <h4>Gamified visualisation</h4>
+                <p>Abstract data becomes an interactive overview of your future.</p>
+              </div>
+            </div>
+            <div class="hz-step">
+              <div class="hz-sky" aria-hidden="true" style="--y: 105px"><i class="hz-sun"></i><span class="hz-ground"></span></div>
+              <div class="hz-step-text">
+                <h4>Relatable context</h4>
+                <p>Anchored in real concerns, such as physical wear and early retirement.</p>
+              </div>
+            </div>
+            <div class="hz-step">
+              <div class="hz-sky" aria-hidden="true" style="--y: 40px"><i class="hz-sun"></i><span class="hz-ground"></span></div>
+              <div class="hz-step-text">
+                <h4>Radical accessibility</h4>
+                <p>Plain language and room for questions lower the barrier to entry.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="hz-solution">
+          <section class="os-section os-section--tight">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Solution</p>
+              <h3>Making retirement feel real</h3>
+            </div>
+            <p class="os-lead">Users first put their dreams into words, then see whether they are realistic and adjust their habits.</p>
+          </div>
+          </section>
+          <div class="os-band">
+            <div class="os-tabs">
+              <button type="button" aria-pressed="true">Get started</button>
+              <button type="button" aria-pressed="false">Your wishes</button>
+              <button type="button" aria-pressed="false">Your overview</button>
+            </div>
+            <div class="os-panel">
+              <p>Signing in with MitID fetches your pension details.</p>
+              <div class="os-phones os-phones--2">
+                <img src="img/horisont-screen-2.webp" alt="Welcome to your pension planner" width="918" height="1884" loading="lazy">
+                <img src="img/horisont-screen-3.webp" alt="Log in with MitID" width="918" height="1884" loading="lazy">
+              </div>
+            </div>
+            <div class="os-panel" hidden>
+              <p>Choose what matters most, then set how often you want it.</p>
+              <div class="os-phones os-phones--2">
+                <img src="img/horisont-screen-4.webp" alt="Choosing the three most important wishes" width="918" height="1884" loading="lazy">
+                <img src="img/horisont-screen-5.webp" alt="Setting expectations with sliders" width="918" height="1884" loading="lazy">
+              </div>
+            </div>
+            <div class="os-panel" hidden>
+              <p>See what to pay each month and experiment with it.</p>
+              <div class="os-phones os-phones--2">
+                <img src="img/horisont-screen-6.webp" alt="Pension overview with recommended payment" width="918" height="1884" loading="lazy">
+                <img src="img/horisont-screen-7.webp" alt="Experimenting with the monthly payment" width="918" height="1884" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="os-contact">
+          <p>Curious to hear more?</p>
+          <a href="mailto:charlotteyde@outlook.dk?subject=Horisont%20case">charlotteyde@outlook.dk</a>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!--GLYPTOTEKET PROJEKT-->
+  <div class="project-modal" id="modal-glyptotek">
+    <div class="project-modal__backdrop"></div>
+    <button class="project-modal__close" aria-label="Close">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+    <div class="project-modal__sheet">
+      <div class="drag-pill" role="button" aria-label="Drag to dismiss" tabindex="0"></div>
+      <div class="os">
+
+        <header class="os-hero">
+          <svg class="gl-streets" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M0 120L520 0M60 0L380 560M760 0L1100 560M980 0L900 560M520 420L1440 300M640 40L1440 190"/>
+          </svg>
+          <svg class="gl-route gl-route--wide" viewBox="690 60 660 470" aria-hidden="true">
+            <mask id="gl-mask-wide" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="600"><path class="gl-draw" pathLength="1" d="M720 500L860 430L900 330L1040 290L1090 190L1240 150L1320 90"/></mask>
+            <path class="gl-path" mask="url(#gl-mask-wide)" d="M720 500L860 430L900 330L1040 290L1090 190L1240 150L1320 90"/>
+            <circle class="gl-stop" style="--i: 0" cx="720" cy="500" r="13"/><circle class="gl-stop" style="--i: 1" cx="900" cy="330" r="13"/><circle class="gl-stop" style="--i: 2" cx="1090" cy="190" r="13"/><circle class="gl-stop" style="--i: 3" cx="1320" cy="90" r="13" fill="#fff"/>
+          </svg>
+          <svg class="gl-route gl-route--small" viewBox="50 30 320 210" aria-hidden="true">
+            <mask id="gl-mask-small" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="600"><path class="gl-draw" pathLength="1" d="M70 220L140 180L170 130L260 112L290 70L350 50"/></mask>
+            <path class="gl-path" mask="url(#gl-mask-small)" d="M70 220L140 180L170 130L260 112L290 70L350 50"/>
+            <circle class="gl-stop" style="--i: 0" cx="70" cy="220" r="9"/><circle class="gl-stop" style="--i: 1" cx="170" cy="130" r="9"/><circle class="gl-stop" style="--i: 2" cx="290" cy="70" r="9"/><circle class="gl-stop" style="--i: 3" cx="350" cy="50" r="9" fill="#fff"/>
+          </svg>
+          <div class="os-hero-text">
+            <p>Digital Concept Development · Glyptoteket</p>
+            <h2>Glyptotur</h2>
+            <ul>
+              <li>Concept Development</li><li>Gamification</li><li>Student Project</li><li>2026</li>
+            </ul>
+          </div>
+        </header>
+
+        <nav class="os-nav" aria-label="Case sections">
+          <a href="#gl-problem" aria-current="true"><span>01</span> Problem</a>
+          <a href="#gl-insights"><span>02</span> <em>Discovery &amp;</em> Insights</a>
+          <a href="#gl-concept"><span>03</span> Concept</a>
+          <a href="#gl-solution"><span>04</span> Solution</a>
+        </nav>
+
+        <section class="os-section" id="gl-problem">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Problem</p>
+              <h3>A museum closed, a city open</h3>
+            </div>
+            <p class="os-lead">How can Glyptoteket stay part of city life during the restoration, and build lasting loyalty among 20–35-year-olds before it reopens?</p>
+          </div>
+          <img class="gl-building" src="img/glypto-building.webp" alt="The courtyard of Glyptoteket with palm trees" width="2560" height="840" loading="lazy">
+        </section>
+
+        <section class="os-section" id="gl-insights">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Discovery &amp; Insights</p>
+              <h3>Culture is a social thing</h3>
+            </div>
+            <p class="os-lead">Our audience: Copenhageners aged 20–35. Digital natives with busy city lives, many offers and constant information.</p>
+          </div>
+          <div class="gl-tiles">
+            <div class="gl-tile gl-tile--mint"><h4>Shareable</h4><p>Experiences worth sharing create visibility and organic engagement.</p></div>
+            <div class="gl-tile gl-tile--lilac"><h4>Urgent</h4><p>Pop-up culture creates urgency, curiosity and participation.</p></div>
+            <div class="gl-tile gl-tile--pink"><h4>Social</h4><p>Culture is chosen and experienced together.</p></div>
+            <div class="gl-tile gl-tile--blue"><h4>Interactive</h4><p>Doing something engages more than reading about it.</p></div>
+          </div>
+          <blockquote class="gl-quote"><p>“I need to be told things directly. I'm not going to stand and read a sign.”</p><cite>Sia, 25</cite></blockquote>
+        </section>
+
+        <section class="os-section" id="gl-concept">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Concept</p>
+              <h3>A treasure hunt through Copenhagen</h3>
+            </div>
+            <p class="os-lead">An interactive experience that moves the museum's stories out into Copenhagen through digital and physical touchpoints.</p>
+          </div>
+          <div class="gl-cards">
+            <div class="gl-card gl-tile--blue">
+              <img src="img/glypto-card-1.webp" alt="Drawing and photo of the Glyptoteket building" width="824" height="520" loading="lazy">
+              <div>
+                <h4>Physical touchpoints</h4>
+                <p>QR codes and temporary sculptures at places like Nørreport and the Metro.</p>
+              </div>
+            </div>
+            <div class="gl-card gl-tile--mint">
+              <img src="img/glypto-card-2.webp" alt="Hand of a marble sculpture" width="824" height="520" loading="lazy">
+              <div>
+                <h4>Local artists</h4>
+                <p>Copenhagen artists give their take on the permanent collection.</p>
+              </div>
+            </div>
+            <div class="gl-card gl-tile--lilac">
+              <img src="img/glypto-card-3.webp" alt="Map of central Copenhagen" width="824" height="520" loading="lazy">
+              <div>
+                <h4>A route with puzzles</h4>
+                <p>A treasure hunt in the museum's app, with stories along the way.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="gl-solution">
+          <section class="os-section os-section--tight">
+          <div class="os-head">
+            <div>
+              <p class="os-label">Solution</p>
+              <h3>The Pharaoh's secret</h3>
+            </div>
+            <p class="os-lead">Faraoens Hemmelighed: follow clues through the city, inspired by the Egyptian collection, and reveal a hidden mosaic.</p>
+          </div>
+          </section>
+          <div class="os-band">
+            <div class="os-tabs">
+              <button type="button" aria-pressed="true">Start<span> the hunt</span></button>
+              <button type="button" aria-pressed="false">Solve<span> the clues</span></button>
+              <button type="button" aria-pressed="false">Reveal<span> the secret</span></button>
+            </div>
+            <div class="os-panel">
+              <p>About 2 hours · 2.5 km · 1–6 people</p>
+              <div class="os-phones gl-phones">
+                <img src="img/glypto-screen-1.webp" alt="Glyptotur in the museum's app" width="918" height="1884" loading="lazy">
+                <img src="img/glypto-screen-2.webp" alt="About the treasure hunt" width="918" height="1884" loading="lazy">
+                <img src="img/glypto-screen-3.webp" alt="The story begins" width="918" height="1884" loading="lazy" class="gl-wide">
+              </div>
+            </div>
+            <div class="os-panel" hidden>
+              <p>Decode the message, get a hint if you need it, and walk to the next spot.</p>
+              <div class="os-phones gl-phones">
+                <img src="img/glypto-screen-4.webp" alt="A hieroglyph puzzle" width="918" height="1884" loading="lazy">
+                <img src="img/glypto-screen-5.webp" alt="Hints" width="918" height="1884" loading="lazy" class="gl-wide">
+                <img src="img/glypto-screen-6.webp" alt="Map to the next spot" width="918" height="1884" loading="lazy">
+              </div>
+            </div>
+            <div class="os-panel" hidden>
+              <p>Every clue adds a piece to the mosaic.</p>
+              <div class="os-phones gl-phones">
+                <img src="img/glypto-screen-7.webp" alt="The finished mosaic" width="918" height="1884" loading="lazy">
+                <img src="img/glypto-screen-8.webp" alt="Your result, ready to share" width="918" height="1884" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <section class="os-section">
+            <h3>What testers said</h3>
+            <div class="gl-quotes">
+              <blockquote class="gl-tile--mint"><p>“Something cosy to do on a Saturday with your partner.”</p><cite>Cecilie, 33</cite></blockquote>
+              <blockquote class="gl-tile--blue"><p>“Fun that you had to decode hieroglyphs.”</p><cite>Martin, 24</cite></blockquote>
+              <blockquote class="gl-tile--pink"><p>“I don't know why I'm a grave robber.”</p><cite>Martin, 24 · so the archetypes need explaining</cite></blockquote>
+            </div>
+          </section>
+        </div>
+
+        <footer class="os-contact">
+          <p>Curious to hear more?</p>
+          <a href="mailto:charlotteyde@outlook.dk?subject=Glyptotur%20case">charlotteyde@outlook.dk</a>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+<!-- ===== About section ===== -->
+<section class="sections greet">
+  <div class="greet-inner">
+
+    <h1 class="greet-head" aria-label="Hi there">
+      <span class="greet-hi">HI</span>
+      <span class="greet-pill"><img src="img/charlotteyde.webp" alt="Portrait of Charlotte"></span>
+      <span class="greet-there">THERE</span>
+    </h1>
+
+    <div class="greet-cols">
+      <h2 class="greet-title">I went from running a store to designing digital products.</h2>
+      <div>
+        <p class="greet-intro">I learned to spot what people need before they ask. In February I finish my BA in Digital Concept Development, and I'm looking for a full-time role in UX/UI.</p>
+      </div>
+    </div>
+
+    <div class="greet-timeline">
+      <span class="greet-ball" aria-hidden="true"></span>
+      <ol>
+        <li><small>2020–23</small><strong>Store Manager</strong><span>Matas</span></li>
+        <li><small>2023–25</small><strong>Multimedia Design Graduate</strong><span>CPH Business Academy</span></li>
+        <li><small>2025–26</small><strong>Product Design Intern</strong><span>Topdanmark &amp; Matas</span></li>
+        <li><small>Currently</small><strong>UX/UI Student Assistant</strong><span>Matas</span></li>
+        <li><small>Next Jan 2027</small><strong>PBA in Concept Development</strong><span>Erhvervsakademi København</span></li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Contact Section -->
+  <footer class="site-footer">
+    <div class="footer-head">
+      <p class="footer-kicker">WORK WITH ME</p>
+      <p class="footer-head-email">
+        <a href="mailto:charlotteyde@outlook.dk">charlotteyde@outlook.dk</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Clock (Copenhagen)
+    function updateClock() {
+      document.getElementById("clock").innerText = new Intl.DateTimeFormat("en-GB", {
+        hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Copenhagen"
+      }).format(new Date());
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Dark mode: saved choice first, otherwise the system setting
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const savedTheme = localStorage.getItem("theme");
+    document.body.classList.toggle("dark", savedTheme ? savedTheme === "dark" : prefersDark.matches);
+
+    prefersDark.addEventListener("change", event => {
+      if (!localStorage.getItem("theme")) document.body.classList.toggle("dark", event.matches);
+    });
+
+    document.getElementById("darkToggle").addEventListener("click", () => {
+      const dark = document.body.classList.toggle("dark");
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    });
+
+    // Case pop-ups: open, close, drag to dismiss
+    const cards = document.querySelectorAll(".project-card");
+    const modals = document.querySelectorAll(".project-modal");
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        const modalId = card.dataset.modal;
+        const modal = document.getElementById(modalId);
+
+        if (modal) {
+          modal.classList.add("open");
+          document.body.style.overflow = "hidden";
+        }
+      });
+    });
+
+    modals.forEach(modal => {
+      const closeBtn = modal.querySelector(".project-modal__close");
+      const backdrop = modal.querySelector(".project-modal__backdrop");
+
+      function close() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      closeBtn.addEventListener("click", close);
+      backdrop.addEventListener("click", close);
+
+      setupDragToDismiss(modal, close);
+    });
+
+    // Drag-pill: let the user drag the sheet down to dismiss the modal.
+    function setupDragToDismiss(modal, close) {
+      const pill = modal.querySelector(".drag-pill");
+      const sheet = modal.querySelector(".project-modal__sheet");
+      if (!pill || !sheet) return;
+
+      const DISMISS_DISTANCE = 140;   // px past which a release dismisses
+      const DISMISS_VELOCITY = 0.6;   // px/ms — a quick flick also dismisses
+
+      let activePointerId = null;
+      let startY = 0;
+      let lastY = 0;
+      let lastTime = 0;
+      let velocity = 0;
+      let dragging = false;
+
+      function clearDragVars() {
+        modal.style.removeProperty("--drag-y");
+      }
+
+      function onPointerDown(e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        dragging = true;
+        activePointerId = e.pointerId;
+        startY = e.clientY;
+        lastY = e.clientY;
+        lastTime = performance.now();
+        velocity = 0;
+        modal.classList.add("is-dragging");
+        try { pill.setPointerCapture(e.pointerId); } catch (_) { }
+        e.preventDefault();
+      }
+
+      function onPointerMove(e) {
+        if (!dragging || e.pointerId !== activePointerId) return;
+        const now = performance.now();
+        const dy = Math.max(0, e.clientY - startY);
+        const dt = now - lastTime;
+        if (dt > 0) {
+          // Low-pass filter velocity to avoid spikes from jittery events.
+          const instantaneous = (e.clientY - lastY) / dt;
+          velocity = velocity * 0.6 + instantaneous * 0.4;
+        }
+        lastY = e.clientY;
+        lastTime = now;
+        modal.style.setProperty("--drag-y", dy + "px");
+      }
+
+      function finishDrag(shouldDismiss) {
+        modal.classList.remove("is-dragging");
+        if (shouldDismiss) {
+          // Removing .open lets the existing CSS transition slide the sheet
+          // from its current drag offset down to translateY(100%).
+          close();
+          const cleanup = () => {
+            clearDragVars();
+            sheet.removeEventListener("transitionend", cleanup);
+          };
+          sheet.addEventListener("transitionend", cleanup, { once: true });
+        } else {
+          // Snap back to rest position.
+          modal.style.setProperty("--drag-y", "0px");
+          const cleanup = (ev) => {
+            if (ev.propertyName !== "transform") return;
+            clearDragVars();
+            sheet.removeEventListener("transitionend", cleanup);
+          };
+          sheet.addEventListener("transitionend", cleanup);
+        }
+      }
+
+      function onPointerUp(e) {
+        if (!dragging || e.pointerId !== activePointerId) return;
+        dragging = false;
+        try { pill.releasePointerCapture(e.pointerId); } catch (_) { }
+        const dy = Math.max(0, e.clientY - startY);
+        const shouldDismiss = dy > DISMISS_DISTANCE || velocity > DISMISS_VELOCITY;
+        finishDrag(shouldDismiss);
+        activePointerId = null;
+      }
+
+      function onPointerCancel(e) {
+        if (!dragging) return;
+        dragging = false;
+        activePointerId = null;
+        finishDrag(false);
+      }
+
+      pill.addEventListener("pointerdown", onPointerDown);
+      pill.addEventListener("pointermove", onPointerMove);
+      pill.addEventListener("pointerup", onPointerUp);
+      pill.addEventListener("pointercancel", onPointerCancel);
+
+      // Keyboard fallback: Enter/Space on the focused pill dismisses too.
+      pill.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          close();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const openModal = document.querySelector(".project-modal.open");
+      if (openModal) {
+        openModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    });
+
+    // Hero name drifts as you scroll (desktop only)
+    const heroLogo = document.getElementById("heroLogo");
+
+    window.addEventListener("scroll", () => {
+      heroLogo.style.transform = window.matchMedia("(max-width: 768px)").matches
+        ? ""
+        : `translate(-50%, calc(-50% + ${window.scrollY * 0.1}px))`;
+    });
+
+    // Fade things in when they scroll into view
+    function revealOnScroll(containerSelector, itemSelector) {
+      document.querySelectorAll(containerSelector).forEach(container => {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          container.querySelectorAll(itemSelector).forEach(item => item.classList.add("visible"));
+          observer.disconnect();
+        }, { threshold: 0.2, root: container.closest(".project-modal__sheet") });
+        observer.observe(container);
+      });
+    }
+    revealOnScroll(".floating-mockup", ".mockup-float");
+    revealOnScroll(".js-feature-cards", ".feature-card");
+
+    // Dots drop on the Forte Advice card
+    document.querySelectorAll(".drops").forEach(drops => {
+      new IntersectionObserver(([entry]) => {
+        drops.classList.toggle("in", entry.isIntersecting);
+      }, { threshold: 0.4 }).observe(drops);
+    });
+
+    // About text slides up each time you scroll to it
+    const intro = document.querySelector(".greet-intro");
+    if (intro && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      intro.classList.add("waiting");
+      new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio >= 0.6) {
+          intro.classList.remove("waiting");
+          intro.classList.add("rise");
+        } else if (!entry.isIntersecting) {
+          intro.classList.remove("rise");
+          intro.classList.add("waiting");
+        }
+      }, { threshold: [0, 0.6] }).observe(intro);
+    }
+  </script>
+  <script src="case-script.js"></script>
+  <script src="oenske.js"></script>
+  <script src="horisont.js"></script>
+  <script src="glyptotur.js"></script>
+
+</body>
+
+</html>

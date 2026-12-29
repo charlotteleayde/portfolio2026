@@ -1,0 +1,95 @@
+/* =========================================================
+   GLYPTOTUR POP-UP
+   Load after oenske.css (the shared layout lives there)
+   ========================================================= */
+   #modal-glyptotek .project-modal__sheet { gap: 0; padding: 0; }
+   #modal-glyptotek .drag-pill,
+   #modal-glyptotek .drag-pill:hover,
+   #modal-glyptotek .drag-pill:active {
+     position: sticky; top: 10px; z-index: 20;
+     margin: 12px auto -16px;
+     background: #999; mix-blend-mode: normal;
+   }
+   #modal-glyptotek .os-head h3 { max-width: 15ch; }
+   
+   .gl-tile--mint { background: #D3DFD3; }
+   .gl-tile--lilac { background: #DAD3F0; }
+   .gl-tile--pink { background: #F5C2C7; }
+   .gl-tile--blue { background: #C4D9E4; }
+   [class*="gl-tile--"] { color: #111; }
+   
+   /* ---------- opening: the map ---------- */
+   #modal-glyptotek .os-hero { background: #122F27; color: #F0EFEB; }
+   #modal-glyptotek .os-hero li { color: #111; }
+   .gl-streets { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #2E4C42; stroke-width: 8; }
+   .gl-route { position: absolute; overflow: visible; fill: #F5C2C7; }
+   .gl-route--wide { right: 5%; top: 10%; width: 46%; height: 80%; }
+   .gl-route--small { display: none; }
+   .gl-path { fill: none; stroke: #F5C2C7; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 14; }
+   .gl-draw { fill: none; stroke: #fff; stroke-width: 20; stroke-dasharray: 1; stroke-dashoffset: 0; }
+   
+   /* ---------- problem ---------- */
+   .gl-building { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 420; object-fit: cover; border-radius: 24px; }
+   
+   /* ---------- insights ---------- */
+   .os blockquote { margin: 0; padding: 0; border: 0; }
+   .os cite { display: block; font-style: normal; font-size: 14px; }
+   .gl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+   .gl-tile { padding: clamp(16px, 2.8vw, 36px); border-radius: 12px; }
+   .os .gl-tile h4 { margin-bottom: 16px; font-size: clamp(20px, 3vw, 40px); }
+   .os .gl-tile p { font-size: clamp(14px, 1.3vw, 18px); }
+   .os .gl-quote { max-width: 1000px; margin: clamp(40px, 5vw, 72px) auto 0; text-align: center; }
+   .os .gl-quote p { margin-bottom: 12px; font: italic 700 clamp(22px, 2.6vw, 36px)/1.35 Inter, sans-serif; }
+   
+   /* ---------- concept ---------- */
+   .gl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+   .gl-card { overflow: hidden; border-radius: 24px; }
+   .gl-card img { display: block; width: 100%; height: auto; aspect-ratio: 412 / 260; object-fit: cover; }
+   .gl-card > div { display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2.4vw, 32px); }
+   .os .gl-card p { font-size: clamp(15px, 1.1vw, 17px); }
+   
+   /* ---------- solution ---------- */
+   #modal-glyptotek .os-band { background: #DAD3F0; }
+   #modal-glyptotek .os-tabs button[aria-pressed="true"] { background: #4C0A33; color: #fff; }
+   #modal-glyptotek .gl-phones img {
+     width: min(calc(33.333% - 8px), 300px, max(140px, (92dvh - 240px) * 0.487));
+     border-radius: 0; /* the images already have a phone frame */
+   }
+   
+   /* ---------- testers ---------- */
+   .os .os-section h3 + .gl-quotes { margin-top: clamp(24px, 3vw, 40px); }
+   .gl-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+   .os .gl-quotes blockquote { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(20px, 2.4vw, 32px); border-radius: 24px; }
+   .os .gl-quotes p { font: italic 700 clamp(18px, 1.7vw, 24px)/1.35 Inter, sans-serif; }
+   
+   /* ---------- movement ---------- */
+   @media (prefers-reduced-motion: no-preference) {
+     /* the route draws itself, then each stop lights up */
+     .project-modal.open .gl-draw { animation: gl-draw 2s cubic-bezier(.45, 0, .25, 1) .4s both; }
+     .project-modal.open .gl-stop { transform-box: fill-box; transform-origin: center; animation: gl-stop .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(.4s + var(--i) * .62s); }
+   
+     .gl-anim > * { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+     .gl-anim > :nth-child(2) { transition-delay: .12s; }
+     .gl-anim > :nth-child(3) { transition-delay: .24s; }
+     .gl-anim > :nth-child(4) { transition-delay: .36s; }
+     .gl-anim.waiting > * { opacity: 0; transform: translateY(24px); }
+   }
+   @keyframes gl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+   @keyframes gl-stop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+   
+   /* ---------- mobile ---------- */
+   .os-tabs button span { white-space: pre; }
+   @media (max-width: 768px) {
+     #modal-glyptotek .os-hero { min-height: 470px; }
+     .gl-route--wide { display: none; }
+     .gl-route--small { display: block; left: 10%; top: 48px; width: 80%; height: 180px; }
+     .gl-building { aspect-ratio: 342 / 230; border-radius: 20px; }
+     .os .gl-tile h4 { margin-bottom: 10px; }
+     .gl-cards, .gl-quotes { grid-template-columns: 1fr; }
+     .gl-card, .os .gl-quotes blockquote { border-radius: 20px; }
+     .os .gl-quotes blockquote { gap: 16px; }
+     /* shorter tab names and two screens */
+     #modal-glyptotek .os-tabs button span, #modal-glyptotek .gl-wide { display: none; }
+     #modal-glyptotek .os-band { padding-left: 24px; padding-right: 24px; }
+     #modal-glyptotek .gl-phones img { width: calc(50% - 6px); }
+   }

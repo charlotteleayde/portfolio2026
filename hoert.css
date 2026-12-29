@@ -1,0 +1,75 @@
+/* =========================================================
+   HØRT POP-UP
+   Load after oenske.css and whirl.css (shared layout and cards)
+   ========================================================= */
+   #modal-hoert .project-modal__sheet { gap: 0; padding: 0; }
+   #modal-hoert .drag-pill,
+   #modal-hoert .drag-pill:hover,
+   #modal-hoert .drag-pill:active {
+     position: sticky; top: 10px; z-index: 20;
+     margin: 12px auto -16px;
+     background: #999; mix-blend-mode: normal;
+   }
+   
+   .ho-blue { background: #D9DFE9; color: #1B1B10; }
+   .ho-sage { background: #CFDDCA; color: #1B1B10; }
+   .ho-yellow { background: #F0F0A6; color: #1B1B10; }
+   
+   /* ---------- opening ---------- */
+   #modal-hoert .os-hero { align-items: flex-end; position: relative; isolation: isolate; overflow: hidden; background: #F6F5F8; color: #1B1B10; }
+   .ho-hero-img { position: absolute; right: 8%; top: 50%; height: 84%; width: auto; transform: translateY(-50%); }
+   
+   /* the same wave and reminders as on the project card */
+   .ho-tide {
+     position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; height: 76%;
+     background: linear-gradient(#D9DFE9 0, #D9DFE9 8%, #CFDDCA 36%, #F0F0A6 76%);
+     --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 48' preserveAspectRatio='none'%3E%3Cpath d='M0 24C53 0 107 0 160 24S267 48 320 24V48H0Z'/%3E%3C/svg%3E");
+     -webkit-mask: var(--wave) 0 0 / 480px 64px repeat-x, linear-gradient(#000 0 0) bottom / 100% calc(100% - 63px) no-repeat;
+             mask: var(--wave) 0 0 / 480px 64px repeat-x, linear-gradient(#000 0 0) bottom / 100% calc(100% - 63px) no-repeat;
+   }
+   .ho-tide.back { height: 82%; opacity: .5; }
+   .ho-pill { position: absolute; z-index: 2; display: grid; gap: 2px; padding: 12px 18px; border-radius: 16px; background: #fff; box-shadow: 0 12px 30px rgba(27, 27, 16, .14); color: #6b6b63; font-size: 14px; line-height: 1.3; white-space: nowrap; }
+   .ho-pill b { color: #1B1B10; font-size: 15px; }
+   .ho-pill.one { right: calc(8% + 320px); top: 22%; }
+   .ho-pill.two { right: 3%; top: 68%; }
+   @media (prefers-reduced-motion: no-preference) {
+     /* each time the case opens: the wave rises, then the reminders arrive */
+     .project-modal.open .ho-tide { animation: ho-rise 2s cubic-bezier(.45, 0, .2, 1) both, ho-roll 6s linear infinite; }
+     .project-modal.open .ho-tide.back { animation: ho-rise-back 2.5s cubic-bezier(.45, 0, .2, 1) both, ho-roll 9s linear infinite reverse; }
+     .project-modal.open .ho-pill { animation: ho-pop .6s ease 1.4s both, ho-float 5s ease-in-out 2s infinite; }
+     .project-modal.open .ho-pill.two { animation-delay: 1.9s, 3.2s; }
+   }
+   @keyframes ho-rise { from { height: 22%; } to { height: 76%; } }
+   @keyframes ho-rise-back { from { height: 26%; } to { height: 82%; } }
+   @keyframes ho-roll {
+     from { -webkit-mask-position: 0 0, bottom; mask-position: 0 0, bottom; }
+     to { -webkit-mask-position: 480px 0, bottom; mask-position: 480px 0, bottom; }
+   }
+   @keyframes ho-pop { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+   @keyframes ho-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+   
+   /* ---------- solution ---------- */
+   #modal-hoert .os-band { background: #D9DFE9; color: #1B1B10; }
+   #modal-hoert .os-tabs button[aria-pressed="true"] { background: #1B1B10; color: #fff; }
+   #modal-hoert .os-phones { flex-wrap: wrap; justify-content: center; }
+   #modal-hoert .os-phones img { border-radius: 0; width: min(38%, 320px, max(150px, (92dvh - 240px) * 0.487)); height: auto; }
+   /* four onboarding screens: one row on desktop, two by two on mobile */
+   #modal-hoert .os-phones.ho-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); width: 100%; max-width: 1180px; margin-inline: auto; }
+   #modal-hoert .os-phones.ho-four img { width: 100%; }
+   
+   /* ---------- overview ---------- */
+   .wh-website.ho-overview { background: #fff; color: #1B1B10; }
+   
+   /* ---------- mobile ---------- */
+   @media (max-width: 768px) {
+     #modal-hoert .os-hero { min-height: 500px; }
+     .ho-pill { padding: 8px 12px; font-size: 12px; }
+     .ho-pill b { font-size: 13px; }
+     .ho-pill.one { right: auto; left: 16px; top: 52px; }
+     .ho-pill.two { right: 14px; top: 208px; }
+     .ho-hero-img { right: auto; left: 50%; top: 24px; height: 250px; transform: translateX(-50%); }
+     #modal-hoert .os-band { padding-left: 24px; padding-right: 24px; }
+     #modal-hoert .os-phones img { width: min(72%, 280px); }
+     #modal-hoert .os-phones.ho-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+     #modal-hoert .os-phones.ho-four img { width: 100%; }
+   }

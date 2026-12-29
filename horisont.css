@@ -1,0 +1,138 @@
+/* =========================================================
+   HORISONT POP-UP
+   Load after oenske.css (the shared layout lives there)
+   ========================================================= */
+   #modal-horisont .project-modal__sheet { gap: 0; padding: 0; }
+   #modal-horisont .drag-pill,
+   #modal-horisont .drag-pill:hover,
+   #modal-horisont .drag-pill:active {
+     position: sticky; top: 10px; z-index: 20;
+     margin: 12px auto -16px;
+     background: #777; mix-blend-mode: normal;
+   }
+   #modal-horisont .os {
+     --navy: #1D293D; --orange: #FB8F3D; --sky: #F6EEE9; --panel: #FBF6F3;
+   }
+   .dark #modal-horisont .os { --sky: #2A2D36; --panel: #22252E; }
+   #modal-horisont .os-head h3 { max-width: 14ch; }
+   
+   .hz-sun {
+     display: block; aspect-ratio: 1; border-radius: 50%;
+     background: linear-gradient(#FCE194, #FB8F3D);
+   }
+   
+   /* ---------- opening ---------- */
+   #modal-horisont .os-hero { background: #F6EEE9; }
+   .hz-hero { position: absolute; }
+   .hz-hero--big { width: 35%; right: 4%; top: 23%; }
+   .hz-hero--left { width: 14%; left: -4%; top: -12%; }
+   .hz-hero--right { width: 10%; right: 0; top: 7%; }
+   .hz-hero--low { width: 15%; left: 44%; top: 84%; }
+   
+   /* ---------- problem ---------- */
+   .hz-figure {
+     position: relative; overflow: hidden;
+     padding: clamp(20px, 3vw, 40px);
+     border-radius: 24px; background: var(--panel);
+   }
+   .hz-figure::after {
+     content: ""; position: absolute; left: clamp(20px, 3vw, 40px); right: 20px; bottom: 58px;
+     height: 2px; border-radius: 2px; background: var(--text); opacity: .7;
+   }
+   .hz-figure-sky { position: absolute; inset: 0 0 60px; overflow: hidden; }
+   .hz-figure-sky .hz-sun { position: absolute; right: -2%; bottom: 0; width: clamp(150px, 33%, 420px); transform: translateY(45%); }
+   .hz-figure > :not(.hz-figure-sky) { position: relative; }
+   .hz-figure-title { display: block; font-size: clamp(16px, 1.4vw, 20px); }
+   .os .hz-number { margin: clamp(32px, 5vw, 72px) 0 0; font: 700 clamp(88px, 14vw, 200px)/1 Inter, sans-serif; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+   .os .hz-caption { max-width: 60%; margin-bottom: 56px; }
+   
+   /* ---------- insights ---------- */
+   .hz-life {
+     position: relative; height: 260px; margin-bottom: clamp(12px, 2vw, 24px);
+     border-radius: 24px; background: var(--sky);
+   }
+   .hz-dreams { list-style: none; margin: 0; padding: 0; }
+   .hz-dreams li { position: absolute; padding: 12px 20px; border-radius: 999px; background: var(--bg); font-size: 16px; white-space: nowrap; }
+   .hz-dreams li:nth-child(1) { left: 50%; top: 80px; }
+   .hz-dreams li:nth-child(2) { left: 66%; top: 40px; }
+   .hz-dreams li:nth-child(3) { left: 78%; top: 92px; }
+   .hz-line { position: absolute; left: clamp(24px, 4vw, 60px); right: clamp(24px, 4vw, 60px); top: 170px; height: 2px; }
+   .hz-line span { position: absolute; inset: 0; border-radius: 2px; background: var(--text); transform-origin: left; }
+   .hz-today { position: absolute; left: 0; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: var(--text); }
+   .hz-line .hz-sun { position: absolute; right: -16px; top: -31px; width: 64px; }
+   .hz-ends { position: absolute; left: clamp(24px, 4vw, 60px); right: clamp(24px, 4vw, 60px); bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+   #modal-horisont .os-card { background: var(--panel); }
+   .hz-sun--small { width: 36px; margin-bottom: 8px; }
+   
+   /* ---------- concept ---------- */
+   .hz-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+   .hz-step { overflow: hidden; border-radius: 24px; background: var(--panel); }
+   .hz-sky { position: relative; height: 220px; overflow: hidden; background: var(--sky); }
+   .hz-sky .hz-sun { position: absolute; left: calc(50% - 70px); top: var(--y); width: 140px; }
+   .hz-ground { position: absolute; inset: 180px 0 0; background: var(--sky); }
+   .hz-ground::before { content: ""; position: absolute; left: 40px; right: 40px; top: 0; height: 2px; border-radius: 2px; background: var(--text); opacity: .7; }
+   .hz-step-text { display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2.4vw, 32px); }
+   .os .hz-step-text p { font-size: clamp(15px, 1.1vw, 17px); }
+   
+   /* ---------- solution ---------- */
+   #modal-horisont .os-band { background: var(--navy); color: #fff; }
+   #modal-horisont .os-tabs button[aria-pressed="true"] { background: var(--orange); color: #111; }
+   /* the mock-ups already have a phone frame */
+   #modal-horisont .os-phones img { border-radius: 0; }
+   #modal-horisont .os-phones--3 img { width: min(calc(33.333% - 8px), 300px, max(140px, (92dvh - 240px) * 0.488)); }
+   
+   /* ---------- movement ---------- */
+   @media (prefers-reduced-motion: no-preference) {
+     .project-modal.open .hz-hero { animation: hz-rise 1.6s cubic-bezier(.16, 1, .3, 1) .15s both; }
+     .project-modal.open .hz-hero--left { animation-delay: .35s; }
+     .project-modal.open .hz-hero--right { animation-delay: .5s; }
+     .project-modal.open .hz-hero--low { animation-delay: .25s; }
+   
+     /* problem: the sun comes up behind the line */
+     .hz-figure .hz-sun { transition: transform 1.8s cubic-bezier(.3, 0, .2, 1); }
+     .hz-figure.waiting:not(.in) .hz-sun { transform: translateY(100%); }
+   
+     /* insights: line draws, sun lands, dreams appear */
+     .hz-line span { transition: transform 1.5s cubic-bezier(.45, 0, .25, 1); }
+     .hz-line .hz-sun { transition: opacity .6s ease 1.3s, transform .6s cubic-bezier(.16, 1, .3, 1) 1.3s; }
+     .hz-dreams li { transition: opacity .6s ease, transform .6s ease; }
+     .hz-life.in li:nth-child(1) { transition-delay: 1.6s; }
+     .hz-life.in li:nth-child(2) { transition-delay: 1.85s; }
+     .hz-life.in li:nth-child(3) { transition-delay: 2.1s; }
+     .hz-life.waiting:not(.in) .hz-line span { transform: scaleX(0); }
+     .hz-life.waiting:not(.in) .hz-line .hz-sun { opacity: 0; transform: scale(.4); }
+     .hz-life.waiting:not(.in) li { opacity: 0; transform: translateY(14px); }
+   
+     /* concept: each sun climbs a little higher */
+     .hz-sky .hz-sun { transition: transform 1.5s cubic-bezier(.16, 1, .3, 1); }
+     .hz-step:nth-child(2) .hz-sun { transition-delay: .25s; }
+     .hz-step:nth-child(3) .hz-sun { transition-delay: .5s; }
+     .hz-steps.waiting:not(.in) .hz-sun { transform: translateY(calc(190px - var(--y))); }
+   }
+   @keyframes hz-rise { from { opacity: 0; transform: translateY(120px); } to { opacity: 1; transform: none; } }
+   
+   /* ---------- mobile ---------- */
+   @media (max-width: 768px) {
+     .hz-hero--big { width: 68%; right: -12%; top: 40px; }
+     .hz-hero--left { width: 30%; left: -10%; top: -4%; }
+     .hz-hero--right, .hz-hero--low { display: none; }
+     .hz-figure, .hz-life, .hz-step { border-radius: 20px; }
+     .os .hz-caption { max-width: 65%; font-size: 15px; }
+   
+     .hz-life { height: auto; padding: 20px 20px 16px; }
+     .hz-dreams { display: flex; flex-wrap: wrap; gap: 8px; }
+     .hz-dreams li { position: static; padding: 9px 14px; font-size: 14px; }
+     .hz-line { position: relative; inset: auto; margin: 52px 12px 40px 0; }
+     .hz-ends { position: static; }
+   
+     .hz-steps { grid-template-columns: 1fr; }
+   
+     /* three screens: swipe sideways */
+     #modal-horisont .os-phones--3 {
+       justify-content: flex-start; gap: 12px;
+       width: calc(100% + 48px); margin-left: -24px; padding: 0 24px;
+       overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; box-sizing: border-box;
+     }
+     #modal-horisont .os-phones--3 img { flex: 0 0 62%; width: 62%; scroll-snap-align: center; }
+     #modal-horisont .os-band { padding-left: 24px; padding-right: 24px; }
+   }
