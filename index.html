@@ -11,6 +11,8 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="stylesheet" href="stylesheet.css" />
+    <!-- wait for the cases section, so Back lands there before the fade starts -->
+    <link rel="expect" href="#projects" blocking="render" />
     <link rel="stylesheet" href="case-styles.css" />
     <link rel="stylesheet" href="oenske.css">
     <link rel="stylesheet" href="horisont.css">
@@ -615,11 +617,25 @@
       <ol>
         <li><small>2020–23</small><strong>Store Manager</strong><span>Matas</span></li>
         <li><small>2023–25</small><strong>Multimedia Design Graduate</strong><span>CPH Business Academy</span></li>
-        <li><small>2025–26</small><strong>Product Design Intern</strong><span>Topdanmark &amp; Matas</span></li>
-        <li><small>Currently</small><strong>UX/UI Student Assistant</strong><span>Matas</span></li>
-        <li><small>Next Jan 2027</small><strong>PBA in Concept Development</strong><span>Erhvervsakademi København</span></li>
+        <li><small>2025</small><strong>Digital Design Intern</strong><span>Topdanmark</span></li>
+        <li><small>2026–27</small><strong>UX/UI Intern &amp; Student Assistant</strong><span>Matas</span></li>
+        <li><small>Feb 2027</small><strong>PBA in Concept Development</strong><span>Erhvervsakademi København</span></li>
       </ol>
     </div>
+
+    <ul class="greet-skills" aria-label="Skills">
+      <li>Figma</li>
+      <li>UX research</li>
+      <li>UI design</li>
+      <li>Prototyping</li>
+      <li>Design systems</li>
+      <li>HTML &amp; CSS</li>
+      <li>AI workflow</li>
+      <li>AI agents &amp; skills</li>
+      <li>Claude</li>
+      <li>Vibecoding</li>
+      <li>Facilitating workshops</li>
+    </ul>
 
   </div>
 </section>
@@ -830,20 +846,6 @@
       }, { threshold: 0.4 }).observe(drops);
     });
 
-    // About text slides up each time you scroll to it
-    const intro = document.querySelector(".greet-intro");
-    if (intro && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      intro.classList.add("waiting");
-      new IntersectionObserver(([entry]) => {
-        if (entry.intersectionRatio >= 0.6) {
-          intro.classList.remove("waiting");
-          intro.classList.add("rise");
-        } else if (!entry.isIntersecting) {
-          intro.classList.remove("rise");
-          intro.classList.add("waiting");
-        }
-      }, { threshold: [0, 0.6] }).observe(intro);
-    }
   </script>
   <script src="case-script.js"></script>
   <script src="oenske.js"></script>
