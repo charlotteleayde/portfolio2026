@@ -510,16 +510,4 @@
 .projects .project-card.project-card[data-modal="modal-oenske"] { padding: 24px; }
 .projects .project-card[data-modal="modal-horisont"] .glass { padding: 12px 12px 8px; }
 
-/* soft cross-fade between the front page and the cases page */
-@view-transition { navigation: auto; }
-::view-transition-old(root),
-::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) { animation: none !important; }
-}
 
-   /* same text spacing on all three project cards */
-.projects .project-card.project-card[data-modal="modal-oenske"] { padding: 24px; }
-.projects .project-card[data-modal="modal-horisont"] .glass { padding: 12px 12px 8px; }
