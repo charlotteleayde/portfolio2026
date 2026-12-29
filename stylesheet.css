@@ -377,13 +377,6 @@
    .greet h2.greet-title { max-width: 15.5em; font-weight: 400; font-size: clamp(26px, 2.75vw, 44px); line-height: 1.2; }
    .greet p.greet-intro { max-width: 700px; margin: .35rem 0 1.5rem; font-size: clamp(16px, 1.35vw, 23px); opacity: .7; }
    
-   /* intro text slides up like the hero text */
-   .greet p.greet-intro.waiting { visibility: hidden; }
-   .greet p.greet-intro.rise { animation: greet-rise .95s cubic-bezier(.16, 1, .3, 1) both; }
-   @keyframes greet-rise {
-     from { opacity: 0; transform: translateY(1.25rem); }
-     to   { opacity: .7; transform: none; }
-   }
    
    /* timeline */
    .greet-timeline { position: relative; margin-top: clamp(3rem, 6vw, 6.5rem); }
@@ -403,6 +396,10 @@
    .greet-timeline.armed li:last-child:not(.landed)::before { opacity: 0; }
    
    
+  /* skills, under the timeline */
+  .greet-skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(2.5rem, 4vw, 4rem); padding: 0; list-style: none; }
+  .greet-skills li { padding: .4em 1em; border-radius: 999px; background: rgba(128, 128, 128, .14); font-size: clamp(13px, 1vw, 16px); line-height: 1.3; }
+
    /* =====================
       7. FOOTER
       ===================== */
@@ -442,7 +439,7 @@
      .greet-pill { margin-right: 0;  }
      .greet-there { flex-basis: 100%; margin-left: -.04em; }
      .greet-cols { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-     .greet-timeline ol { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+     .greet-timeline ol { display: flex; flex-direction: column-reverse; gap: 1.5rem; }   /* newest first */
      .greet-pill img { --zoom: 1; --face: 34%; }
      .greet-timeline { margin-top: .5rem; }
    }
@@ -508,6 +505,20 @@
      .footer-kicker,
      .footer-head-email { font-size: clamp(72px, 3.5vw, 96px); }
    }
+
+   /* same text spacing on all three project cards */
+.projects .project-card.project-card[data-modal="modal-oenske"] { padding: 24px; }
+.projects .project-card[data-modal="modal-horisont"] .glass { padding: 12px 12px 8px; }
+
+/* soft cross-fade between the front page and the cases page */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
 
    /* same text spacing on all three project cards */
 .projects .project-card.project-card[data-modal="modal-oenske"] { padding: 24px; }
