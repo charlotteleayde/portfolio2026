@@ -105,35 +105,42 @@ if (story && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   function run() {
     const size = ball.offsetWidth, last = items.length - 1;
+    // Mobile lists the newest first, so there the ball starts at the top and works down
+    const down = matchMedia("(max-width: 800px)").matches;
+    const path = down ? [...items].reverse() : items;
     const moves = [{ from: 0, to: 0, time: DROP, drop: FALL }];
     for (let i = 0; i < last; i++) moves.push({ from: i, to: i + 1, time: HOP, height: HEIGHT });
     moves.push({ from: last, to: last, time: LAND, landing: true });
 
     const spot = li => ({ x: li.offsetLeft, y: li.offsetTop - size });
+    const end = path[last];
     const start = performance.now();
 
     function frame(now) {
       let t = now - start, i = 0;
       while (i < moves.length && t >= moves[i].time) t -= moves[i++].time;
-      for (let k = 0; k < i; k++) items[moves[k].to].classList.add("hit");
+      for (let k = 0; k < i; k++) path[moves[k].to].classList.add("hit");
+      // the bold line marks the newest step: on mobile it shows as the ball leaves it
+      if (down && i > 1) items[last].classList.add("landed");
 
       if (i === moves.length) {              // done: the real line takes over
         items[last].classList.add("landed");
+        if (down) ball.style.transition = "opacity .5s";   // melts into the bottom line
         ball.style.opacity = 0;
         return;
       }
 
       const move = moves[i], p = t / move.time;
-      const a = spot(items[move.from]), b = spot(items[move.to]);
+      const a = spot(path[move.from]), b = spot(path[move.to]);
       let x = a.x + (b.x - a.x) * p;
       let y = a.y + (b.y - a.y) * p;
       let w = size, h = size, sx = 1, sy = 1;
 
       if (move.landing) {                    // stretch out into the line
         const e = p * p * (3 - 2 * p);
-        w = size + (items[last].offsetWidth - size) * e;
+        w = size + (end.offsetWidth - size) * e;
         h = size + (2 - size) * e;
-        y = items[last].offsetTop - h + 2 * e;
+        y = end.offsetTop - h + 2 * e;
         ball.style.borderRadius = `${(1 - e) * size}px`;
       } else {
         y -= move.drop ? move.drop * (1 - p * p) : move.height * 4 * p * (1 - p);
