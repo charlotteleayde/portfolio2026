@@ -85,7 +85,7 @@
   
   /* no easing while dragging, so the sheet follows the finger */
   .project-modal.is-dragging .project-modal__sheet,
-  .project-modal.is-dragging > .project-modal__close { transition: none; }
+  .project-modal.open.is-dragging > .project-modal__close { transition: none; }
   
   .project-modal.open > .project-modal__close {
     transform: translateY(var(--drag-y, 0px));
