@@ -440,6 +440,9 @@
      .greet-there { flex-basis: 100%; margin-left: -.04em; }
      .greet-cols { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
      .greet-timeline ol { display: flex; flex-direction: column-reverse; gap: 1.5rem; }   /* newest first */
+     /* same thin line as the other steps */
+     .greet-timeline li:last-child::before,
+     .greet-timeline.armed li:last-child:not(.landed)::before { height: 1px; opacity: .2; }
      .greet-pill img { --zoom: 1; --face: 34%; }
      .greet-timeline { margin-top: .5rem; }
    }
@@ -509,5 +512,3 @@
    /* same text spacing on all three project cards */
 .projects .project-card.project-card[data-modal="modal-oenske"] { padding: 24px; }
 .projects .project-card[data-modal="modal-horisont"] .glass { padding: 12px 12px 8px; }
-
-
