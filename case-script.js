@@ -167,3 +167,30 @@ if (story && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   }, { threshold: 0.4 });
   seen.observe(timeline);
 })();
+
+// Direct links to a case, e.g. cases.html#horisont
+document.addEventListener("DOMContentLoaded", () => {
+  function openFromLink() {
+    const modal = document.getElementById("modal-" + location.hash.slice(1));
+    if (!modal || modal.classList.contains("open")) return;
+    document.querySelectorAll(".project-modal.open").forEach(m => m.classList.remove("open"));
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  // Keep the address bar in step, so the link can be copied while a case is open
+  document.querySelectorAll(".project-modal").forEach(modal => {
+    const hash = "#" + modal.id.replace("modal-", "");
+    let wasOpen = false;
+    new MutationObserver(() => {
+      const isOpen = modal.classList.contains("open");
+      if (isOpen === wasOpen) return;
+      wasOpen = isOpen;
+      if (isOpen) history.replaceState(null, "", hash);
+      else if (location.hash === hash) history.replaceState(null, "", location.pathname + location.search);
+    }).observe(modal, { attributes: true, attributeFilter: ["class"] });
+  });
+
+  window.addEventListener("hashchange", openFromLink);
+  openFromLink();
+});
